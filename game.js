@@ -33,7 +33,7 @@ function setGfx(n) { if (!GF[n]) return; S.gfx = n; G = GF[n]; app.dataset.gfx =
 
 // ---------- audio ----------
 let ac, master, musicG, sfxG, noiseBuf, rawScream = null, screamBuf = null, screamBusy = false, mouthT = 0, scrSrc = null, scrG = null, duckT = 0, decoding = false, duck = 1, pauseDuck = 1, musicOn = false, nextT = 0, stepI = 0;
-const SCREAM_URL = 'assets/scream.mp3'; let SCREAM_LEN = .89;
+const SCREAM_URL = 'scream.mp3'; let SCREAM_LEN = .89;
 const screamEl = new Audio(); screamEl.preload = 'auto';
 function decodeScream() { if (!rawScream || screamBuf || decoding) return; decoding = true; const b = rawScream.slice(0), ok = x => { screamBuf = x; SCREAM_LEN = x.duration; }; try { const C = ac || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100), p = C.decodeAudioData(b, ok, () => {}); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 function audioInit() {
@@ -335,9 +335,9 @@ const fit = () => { app.style.fontSize = app.clientWidth / 18 + 'px'; }; addEven
 // ---------- loader hookup (HYPER ORBIT V4: see loader.js) ----------
 function boot() {
   const AL = window.AurexLoader;
-  if (!AL) { spr.src = 'assets/peed.png'; sprS.src = 'assets/peed-scream.png'; panel('menu'); return; }
+  if (!AL) { spr.src = 'peed.png'; sprS.src = 'peed-scream.png'; panel('menu'); return; }
   addEventListener('aurex:assets', e => { const a = e.detail; if (a.peed) spr.src = a.peed.url; if (a.peedS) sprS.src = a.peedS.url; if (a.scream) { screamEl.src = a.scream.url; if (a.scream.buf) { rawScream = a.scream.buf; decodeScream(); } } });
-  addEventListener('aurex:done', () => { if (!spr.src) spr.src = 'assets/peed.png'; if (!sprS.src) sprS.src = 'assets/peed-scream.png'; if (!screamEl.src) screamEl.src = SCREAM_URL; trans = 1; panel('menu'); });
+  addEventListener('aurex:done', () => { if (!spr.src) spr.src = 'peed.png'; if (!sprS.src) sprS.src = 'peed-scream.png'; if (!screamEl.src) screamEl.src = SCREAM_URL; trans = 1; panel('menu'); });
   AL.addTask('graphics', 25000, rep => new Promise(r => requestAnimationFrame(() => { rep(.3); draw(); rep(1); r(); })));
 }
 // ---------- loop (fixed 60Hz) ----------

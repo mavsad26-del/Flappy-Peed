@@ -13,7 +13,7 @@ L.dataset.q = ['low', 'medium', 'high', 'ultra'][Q];
 const CFG = [{ n: 40, pass: 2, pt: 0, tr: 10, dpr: 1 }, { n: 60, pass: 3, pt: 20, tr: 16, dpr: 1.5 }, { n: 84, pass: 3, pt: 46, tr: 24, dpr: 2 }, { n: 100, pass: 3, pt: 72, tr: 30, dpr: 2 }][Q];
 
 /* ---------- real asset loading ---------- */
-const ASSETS = [{ k: 'peed', u: 'assets/peed.png', w: 28000 }, { k: 'peedS', u: 'assets/peed-scream.png', w: 27000 }, { k: 'mark', u: 'assets/aurex-wordmark.png', w: 27000 }, { k: 'scream', u: 'assets/scream.mp3', w: 17300 }];
+const ASSETS = [{ k: 'peed', u: 'peed.png', w: 28000 }, { k: 'peedS', u: 'peed-scream.png', w: 27000 }, { k: 'mark', u: 'aurex-wordmark.png', w: 27000 }, { k: 'scream', u: 'scream.mp3', w: 17300 }];
 const tasks = [], data = {}; let sent = false;
 const tick = () => new Promise(r => setTimeout(r));
 function addTask(name, w, fn) {
