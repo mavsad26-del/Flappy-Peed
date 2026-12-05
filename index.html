@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Flappy Peed — AUREX LABS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="loader.css">
+</head>
+<body>
+<div id="app" data-gfx="medium">
+<canvas id="game" width="288" height="512"></canvas>
+<button id="pauseBtn" data-act="pause" aria-label="Pause">❚❚</button>
+<button id="muteBtn" data-act="mute" aria-label="Mute">🔊</button>
+<button id="screamBtn" data-act="scream" aria-label="Peed scream">AAA!</button>
+
+<section class="panel" id="menu">
+  <h1>Flappy<br>Peed</h1>
+  <div class="card">
+    <div class="lbl">Select difficulty</div>
+    <div class="chips" id="chips"></div>
+    <div class="lbl" id="menuBest"></div>
+    <div class="hint">Tap, click or press Space to flap.<br>Dodge the pipes. Press P or Esc to pause.</div>
+  </div>
+  <button class="btn" data-act="play">▶ Play</button>
+  <div class="row"><button class="btn alt sm" data-act="stats">Stats</button><button class="btn alt sm" data-act="settings">Audio</button><button class="btn alt sm" data-act="gfx">Graphics</button></div>
+  <div class="by">A game by AUREX LABS</div>
+</section>
+
+<section class="panel" id="settings">
+  <h1 class="s">Audio</h1>
+  <div class="card">
+    <button class="btn alt" id="sndBtn" data-act="sound"></button>
+    <div class="lbl">Music volume</div>
+    <input type="range" data-vol="music" min="0" max="100">
+    <div class="lbl">Sound effects volume</div>
+    <input type="range" data-vol="sfx" min="0" max="100">
+  </div>
+  <button class="btn" data-act="menu">Back</button>
+</section>
+
+<section class="panel" id="gfx">
+  <h1 class="s">Graphics</h1>
+  <div class="card">
+    <div class="lbl">Quality preset</div>
+    <div class="chips" id="gfxChips"></div>
+    <div class="hint" id="gfxInfo"></div>
+    <div class="lbl">Live: <span id="fps">--</span> FPS</div>
+  </div>
+  <button class="btn" data-act="menu">Back</button>
+</section>
+
+<section class="panel" id="stats">
+  <h1 class="s">Statistics</h1>
+  <div class="card" id="statBody"></div>
+  <button class="btn danger sm" data-act="resetStats">Reset stats</button>
+  <button class="btn" data-act="menu">Back</button>
+</section>
+
+<section class="panel" id="pause">
+  <h1 class="s">Paused</h1>
+  <div class="card sm"><div class="row2"><div class="lbl">Music</div><input type="range" data-vol="music" min="0" max="100"></div><div class="row2"><div class="lbl">Effects</div><input type="range" data-vol="sfx" min="0" max="100"></div><button class="btn alt sm" data-act="sound"></button></div>
+  <button class="btn" data-act="resume">▶ Resume</button>
+  <button class="btn alt" data-act="retry">↻ Restart</button>
+  <button class="btn danger" data-act="menu">⌂ Main menu</button>
+</section>
+
+<section class="panel" id="over">
+  <h1 class="s over">GAME OVER</h1>
+  <div class="card big">
+    <div id="oMedal" class="medal"></div>
+    <div class="lbl">Score</div><div class="num" id="oScore"></div>
+    <div class="lbl">Best <span id="oNew" class="new">NEW!</span></div><div class="num" id="oBest"></div>
+    <div class="lbl" id="oDiff"></div>
+  </div>
+  <button class="btn" data-act="retry">↻ Try again</button>
+  <button class="btn alt" data-act="menu">⌂ Main menu</button>
+</section>
+
+<div id="loader" data-q="medium">
+  <div class="lo-bg"></div>
+  <div class="lo-streaks"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4 r"></i><i class="s5 r"></i><i class="s6"></i><i class="s7 r"></i></div>
+  <svg class="lo-geo" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M20 40 L50 6 L80 40 M50 6 V40 M0 30 H100" fill="none" stroke="#10150A" stroke-width=".3"/></svg>
+  <div class="lo-stage" id="loStage">
+    <svg class="lo-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="rt" cx="100" cy="100" r="88"/><circle class="rt2" cx="100" cy="100" r="80"/><g class="rot L L1" style="--s:0deg;--t:3.8s;--dir:normal;--e:cubic-bezier(.45,.05,.55,.95)"><circle class="gw" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="36 64"/><circle class="ac" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="36 64"/></g><g class="rot L L2" style="--s:150deg;--t:5.4s;--dir:reverse;--e:cubic-bezier(.45,.05,.55,.95)"><circle class="gw" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="14 86"/><circle class="ac" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="14 86"/></g><g class="rot R R1" style="--s:215deg;--t:4.7s;--dir:reverse;--e:cubic-bezier(.45,.05,.55,.95)"><circle class="gw" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="19 81"/><circle class="ac" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="19 81"/></g><g class="rot R R2" style="--s:70deg;--t:2.9s;--dir:normal;--e:cubic-bezier(.45,.05,.55,.95)"><circle class="gw" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="8 92"/><circle class="ac" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="8 92"/></g><g class="rot L L3 thin" style="--s:300deg;--t:7.5s;--dir:reverse;--e:linear"><circle class="gw" cx="100" cy="100" r="96" pathLength="100" stroke-dasharray="26 74"/><circle class="ac" cx="100" cy="100" r="96" pathLength="100" stroke-dasharray="26 74"/></g><g class="rot L L4 thin" style="--s:20deg;--t:9s;--dir:normal;--e:linear"><circle class="gw" cx="100" cy="100" r="79" pathLength="100" stroke-dasharray="55 45"/><circle class="ac" cx="100" cy="100" r="79" pathLength="100" stroke-dasharray="55 45"/></g></svg>
+    <i class="lo-shock"></i><i class="lo-shock s2"></i>
+    <div class="lo-disc"><img class="lo-word" id="loWord" alt="AUREX LABS"><div class="lo-pl"><span id="loBar"></span></div></div>
+  </div>
+  <div class="lo-pct"><span id="loPct">0</span><i>%</i></div>
+  <div class="lo-status"><b></b><span id="loSt">INITIALIZING</span><em></em><span class="pw">PLEASE WAIT</span></div>
+  <div class="lo-welcome">WELCOME</div>
+  <div class="lo-copy">AUREX LABS © 2026</div>
+  <div class="lo-flash"></div>
+</div>
+</div>
+<script src="loader.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
